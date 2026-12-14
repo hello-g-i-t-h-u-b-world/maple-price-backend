@@ -8,7 +8,7 @@ plugins {
 
 group = "kr.ac.kumoh.s20230857"
 version = "0.0.1-SNAPSHOT"
-description = "w26w14-backend"
+description = "maple-price-backend"
 
 java {
     toolchain {

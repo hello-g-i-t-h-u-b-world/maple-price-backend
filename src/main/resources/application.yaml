@@ -1,6 +1,6 @@
 spring:
   application:
-    name: w26w14-backend
+    name: maple-price-backend
   profiles:
     active: supabase
 
