@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: w26w14-backend
+  profiles:
+    active: supabase
+
+springdoc:
+  paths-to-exclude: /scalar/**
+
+scalar:
+  enabled: true
+  url: /v3/api-docs
+
+cors:
+  origin: ${CORS_ORIGIN:http://localhost:5173}
