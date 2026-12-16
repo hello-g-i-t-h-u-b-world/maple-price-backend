@@ -1,3 +1,4 @@
+// [예제 수정] 바꾼 곳: GET /api/v1/items/** 를 로그인 없이 허용 (HttpMethod import 포함)
 package kr.ac.kumoh.s20230857.mapleprice.global.config
 
 import org.springframework.beans.factory.annotation.Value

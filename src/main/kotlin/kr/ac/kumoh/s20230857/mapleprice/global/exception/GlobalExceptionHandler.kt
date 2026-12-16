@@ -1,3 +1,5 @@
+// [예제 수정] 바꾼 곳: HandlerMethodValidationException → 400 처리 추가 (요청 파라미터 범위 검증 실패),
+//                     NoResourceFoundException → 404 처리 추가 (없는 경로가 500으로 응답되던 문제)
 package kr.ac.kumoh.s20230857.mapleprice.global.exception
 
 import org.slf4j.LoggerFactory
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.client.RestClientResponseException
 import org.springframework.web.method.annotation.HandlerMethodValidationException
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+import org.springframework.web.servlet.resource.NoResourceFoundException
 
 @RestControllerAdvice
 class GlobalExceptionHandler {
@@ -114,6 +117,17 @@ class GlobalExceptionHandler {
                 status = HttpStatus.FORBIDDEN.value(),
                 error = "Forbidden",
                 message = e.message ?: "해당 리소스에 대한 권한이 없습니다."
+            )
+        )
+
+    // 없는 경로 (예: 지운 /items/{id}/history). 처리하지 않으면 아래 Exception 처리로 가서 500이 된다
+    @ExceptionHandler(NoResourceFoundException::class)
+    fun handleNoResource(e: NoResourceFoundException): ResponseEntity<ErrorResponse> =
+        ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+            ErrorResponse(
+                status = HttpStatus.NOT_FOUND.value(),
+                error = "Not Found",
+                message = "없는 경로입니다: /${e.resourcePath}"
             )
         )
 

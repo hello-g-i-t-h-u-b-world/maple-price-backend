@@ -1,3 +1,4 @@
+// [새로 작성]
 package kr.ac.kumoh.s20230857.mapleprice.domain.item.repository
 
 import kr.ac.kumoh.s20230857.mapleprice.domain.item.entity.Listing

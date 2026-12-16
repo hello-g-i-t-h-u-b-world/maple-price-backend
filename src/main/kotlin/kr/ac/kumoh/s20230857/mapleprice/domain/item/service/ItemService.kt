@@ -1,3 +1,4 @@
+// [새로 작성]
 package kr.ac.kumoh.s20230857.mapleprice.domain.item.service
 
 import kr.ac.kumoh.s20230857.mapleprice.domain.item.dto.*
@@ -65,6 +66,7 @@ class ItemService(
             marketPrice = market.price,
             saleCount = market.count,
             recentSales = recent.map(SaleResponse::from),
+            history = listingRepository.historyOf(id).map(HistoryPointResponse::from),
         )
     }
 
@@ -77,11 +79,6 @@ class ItemService(
             val discount = PriceCalculator.discountPct(listing.price, market)
             ListingResponse.of(listing, discount, PriceCalculator.isDeal(listing.price, discount, dealPct))
         }
-    }
-
-    fun getHistory(id: UUID): List<HistoryPointResponse> {
-        findItem(id)
-        return listingRepository.historyOf(id).map(HistoryPointResponse::from)
     }
 
     private data class Market(val price: Long?, val count: Int)

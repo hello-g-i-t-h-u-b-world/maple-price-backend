@@ -1,3 +1,4 @@
+// [새로 작성]
 package kr.ac.kumoh.s20230857.mapleprice.domain.item.service
 
 import java.time.LocalDate
@@ -15,6 +16,9 @@ import kotlin.math.roundToLong
 object PriceCalculator {
     const val MARKET_DAYS = 30L
     const val DEFAULT_DEAL_PCT = 15
+
+    /** dealPct 요청 파라미터 검증 메시지 (컨트롤러 @Min·@Max에서 사용) */
+    const val DEAL_PCT_MESSAGE = "할인율 기준(dealPct)은 0~90이어야 합니다."
     private val ZONE: ZoneId = ZoneId.of("Asia/Seoul")
 
     /** 기준일을 포함한 최근 30일 [시작, 끝) — 한국 시간 자정 기준 */

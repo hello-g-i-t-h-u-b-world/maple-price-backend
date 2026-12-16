@@ -1,3 +1,4 @@
+// [새로 작성]
 package kr.ac.kumoh.s20230857.mapleprice.domain.item.controller
 
 import io.swagger.v3.oas.annotations.Operation
@@ -8,6 +9,7 @@ import jakarta.validation.constraints.Min
 import kr.ac.kumoh.s20230857.mapleprice.domain.item.dto.*
 import kr.ac.kumoh.s20230857.mapleprice.domain.item.service.ItemService
 import kr.ac.kumoh.s20230857.mapleprice.domain.item.service.PriceCalculator
+import kr.ac.kumoh.s20230857.mapleprice.domain.item.service.PriceCalculator.DEAL_PCT_MESSAGE
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.util.*
@@ -33,7 +35,7 @@ class ItemController(
     fun getCategories(): ResponseEntity<List<String>> =
         ResponseEntity.ok(itemService.getCategories())
 
-    @Operation(summary = "아이템 상세 (시세·최저가·최근 체결)")
+    @Operation(summary = "아이템 상세 (시세·최저가·최근 체결·가격 추이)")
     @GetMapping("/{id}")
     fun getItem(@PathVariable id: UUID): ResponseEntity<ItemDetailResponse> =
         ResponseEntity.ok(itemService.getItem(id))
@@ -43,12 +45,7 @@ class ItemController(
     fun getListings(
         @PathVariable id: UUID,
         @Parameter(description = "추천 기준 할인율 % (0~90)", example = "15")
-        @RequestParam(defaultValue = "${PriceCalculator.DEFAULT_DEAL_PCT}") @Min(0) @Max(90) dealPct: Int,
+        @RequestParam(defaultValue = "${PriceCalculator.DEFAULT_DEAL_PCT}") @Min(0, message = DEAL_PCT_MESSAGE) @Max(90, message = DEAL_PCT_MESSAGE) dealPct: Int,
     ): ResponseEntity<List<ListingResponse>> =
         ResponseEntity.ok(itemService.getListings(id, dealPct))
-
-    @Operation(summary = "날짜별 최저가·매물 수")
-    @GetMapping("/{id}/history")
-    fun getHistory(@PathVariable id: UUID): ResponseEntity<List<HistoryPointResponse>> =
-        ResponseEntity.ok(itemService.getHistory(id))
 }

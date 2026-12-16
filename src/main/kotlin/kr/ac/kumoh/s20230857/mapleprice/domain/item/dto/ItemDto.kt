@@ -1,3 +1,4 @@
+// [새로 작성]
 package kr.ac.kumoh.s20230857.mapleprice.domain.item.dto
 
 import io.swagger.v3.oas.annotations.media.Schema
@@ -58,6 +59,8 @@ data class ItemDetailResponse(
     val saleCount: Int,
     @field:Schema(description = "최근 체결 10건 (최신순)")
     val recentSales: List<SaleResponse>,
+    @field:Schema(description = "날짜별 최저가·매물 수 (날짜순) — 가격 추이 막대용")
+    val history: List<HistoryPointResponse>,
 )
 
 @Schema(description = "체결 기록")

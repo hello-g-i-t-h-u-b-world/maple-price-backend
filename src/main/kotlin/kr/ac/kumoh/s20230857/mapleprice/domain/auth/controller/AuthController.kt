@@ -1,3 +1,4 @@
+// [예제 그대로] 패키지 이름만 변경
 package kr.ac.kumoh.s20230857.mapleprice.domain.auth.controller
 
 import io.swagger.v3.oas.annotations.Operation
